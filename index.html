@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalLocalSiteStudio — Web Design Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg2: #111111;
+            --bg3: #181818;
+            --surface: #1a1a1a;
+            --border: #222;
+            --border-light: #2a2a2a;
+            --accent: #e8c49a;
+            --accent2: #d4a373;
+            --accent-dim: rgba(232, 196, 154, 0.08);
+            --text: #f0ede8;
+            --text2: #c4c0b8;
+            --muted: #777;
+            --radius: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
+
+        a { color: inherit; text-decoration: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ======================== NAV ======================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span { font-style: italic; color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--muted);
+            transition: color 0.3s;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            padding: 0.6rem 1.6rem;
+            background: var(--accent);
+            color: var(--bg) !important;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 22px;
+            height: 1.5px;
+            background: var(--text);
+        }
+
+        /* ======================== HERO ======================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(232,196,154,0.06), transparent 70%);
+            top: 10%;
+            right: -10%;
+            border-radius: 50%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+            line-height: 1.12;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232,196,154,0.2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text2);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* MOCKUP BROWSER — client site */
+        .hero-mockup {
+            position: relative;
+            z-index: 2;
+        }
+
+        .browser-frame {
+            background: #1e1e1e;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #333;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+            transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+            transition: transform 0.5s;
+        }
+
+        .browser-frame:hover {
+            transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            background: #2a2a2a;
+            border-bottom: 1px solid #333;
+            gap: 0.5rem;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .browser-dots span:nth-child(1) { background: #ff5f57; }
+        .browser-dots span:nth-child(2) { background: #febc2e; }
+        .browser-dots span:nth-child(3) { background: #28c840; }
+
+        .browser-url {
+            flex: 1;
+            margin-left: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            background: #1a1a1a;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        .browser-content {
+            padding: 0;
+        }
+
+        /* MINI CLIENT SITE — barbershop theme */
+        .mini-site {
+            background: #12100e;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mini-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #2a2520;
+        }
+
+        .mini-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #e8c49a;
+        }
+
+        .mini-nav-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.55rem;
+            color: #666;
+        }
+
+        .mini-hero {
+            padding: 2rem 1.2rem;
+            text-align: center;
+            background: linear-gradient(180deg, #1a1510 0%, #12100e 100%);
+            position: relative;
+        }
+
+        .mini-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(232,196,154,0.08), transparent 70%);
+        }
+
+        .mini-hero-tag {
+            font-size: 0.5rem;
+            color: #e8c49a;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .mini-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #f5f0e8;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .mini-hero p {
+            font-size: 0.55rem;
+            color: #777;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .mini-cta {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: #e8c49a;
+            color: #12100e;
+            border-radius: 50px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .mini-services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            padding: 1rem 1.2rem;
+            border-top: 1px solid #2a2520;
+        }
+
+        .mini-service {
+            background: #1a1715;
+            border: 1px solid #2a2520;
+            border-radius: 8px;
+            padding: 0.7rem;
+            text-align: center;
+        }
+
+        .mini-service-icon {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .mini-service h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 600;
+            color: #ccc;
+            margin-bottom: 0.1rem;
+        }
+
+        .mini-service p {
+            font-size: 0.45rem;
+            color: #666;
+        }
+
+        /* ======================== STATS BAR ======================== */
+        .stats-bar {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* ======================== MARQUEE ======================== */
+        .marquee-wrap {
+            padding: 2rem 0;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 3rem;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-track span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .marquee-track span::after {
+            content: ' \2022';
+            color: #2a2a2a;
+            margin-left: 3rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ======================== SERVICES ======================== */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .svc-card {
+            background: var(--bg);
+            padding: 2.2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .svc-card:hover {
+            background: var(--bg2);
+        }
+
+        .svc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s;
+        }
+
+        .svc-card:hover::before { height: 100%; }
+
+        .svc-card.wide {
+            grid-column: span 2;
+        }
+
+        .svc-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .svc-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .svc-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ======================== PORTFOLIO ======================== */
+        .section-dark { background: var(--bg2); }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .port-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .port-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: var(--border-light);
+        }
+
+        .port-thumb {
+            height: 200px;
+            position: relative;
+        }
+
+        .port-info {
+            padding: 1.5rem;
+        }
+
+        .port-tag {
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        .port-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .port-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .port-stat {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ======================== ABOUT ======================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-content .section-tag { text-align: left; }
+
+        .about-content h2 {
+            font-size: 2.4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.15;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .about-content p strong {
+            color: var(--text2);
+        }
+
+        .about-highlight {
+            background: var(--accent-dim);
+            border-left: 3px solid var(--accent);
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .about-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            display: block;
+        }
+
+        .about-stat-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-box {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--bg3), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .about-box-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .about-box-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ======================== TESTIMONIALS ======================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .test-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .test-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .test-stars {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .test-quote {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text2);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .test-author strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            font-style: normal;
+        }
+
+        .test-author span {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .mini-quotes {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .mini-quotes-track {
+            display: flex;
+            gap: 3rem;
+            animation: marquee 25s linear infinite;
+            width: max-content;
+        }
+
+        .mini-quotes-track span {
+            white-space: nowrap;
+            font-size: 0.82rem;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* ======================== PRICING ======================== */
+        .pricing-layout {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+
+        .pricing-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border: 1px solid rgba(232,196,154,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-breakdown {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-breakdown strong {
+            color: var(--text2);
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .pricing-features li {
+            font-size: 0.85rem;
+            color: var(--text2);
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .pricing-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            line-height: 1.6;
+        }
+
+        /* ======================== CONTACT ======================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-left h2 {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-left p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-detail-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail-value {
+            font-size: 1rem;
+            color: var(--text2);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #444;
+        }
+
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+
+        .contact-form .btn { width: 100%; justify-content: center; }
+
+        /* ======================== FOOTER ======================== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-logo span { font-style: italic; color: var(--accent); }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem;
+            color: var(--muted);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: #444;
+        }
+
+        /* ======================== SCROLL ANIMATIONS ======================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ======================== RESPONSIVE ======================== */
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .hero { min-height: auto; padding: 7rem 0 4rem; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-mockup { display: none; }
+            .hero-sub { margin-left: auto; margin-right: auto; }
+            .hero-btns { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .about-visual { display: none; }
+            .about-content .section-tag { text-align: center; }
+            .about-content h2 { text-align: center; }
+            .about-content { text-align: center; }
+            .about-highlight { text-align: left; }
+            .about-stats { justify-content: center; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .contact-left { text-align: center; }
+            .stats-grid { gap: 2.5rem; }
+            .stat-num { font-size: 2.5rem; }
+            .pricing-features { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .container { padding: 0 1.2rem; }
+
+            /* Nav */
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav-logo { font-size: 1.2rem; }
+
+            /* Hero */
+            .hero { padding: 6rem 0 3rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero-sub { font-size: 0.92rem; }
+            .hero-btns { flex-direction: column; align-items: stretch; }
+            .hero-btns .btn { text-align: center; justify-content: center; }
+            .hero-tag { font-size: 0.68rem; }
+
+            /* Stats */
+            .stats-bar { padding: 2rem 0; }
+            .stats-grid { flex-direction: column; gap: 1.5rem; }
+            .stat-num { font-size: 2.2rem; }
+
+            /* Marquee */
+            .marquee-track span { font-size: 0.82rem; }
+
+            /* Sections */
+            .section { padding: 3.5rem 0; }
+            .section-header { margin-bottom: 2.5rem; }
+            .section-header h2 { font-size: 1.7rem; }
+            .section-header p { font-size: 0.88rem; }
+
+            /* Services */
+            .services-grid { grid-template-columns: 1fr; }
+            .svc-card.wide { grid-column: span 1; }
+            .svc-card { padding: 1.5rem; }
+
+            /* Portfolio */
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .port-thumb { height: 160px; }
+
+            /* About */
+            .about-content h2 { font-size: 1.7rem; }
+            .about-stats { flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+            .about-highlight { padding: 1rem; font-size: 0.88rem; }
+
+            /* Testimonials */
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .test-card { padding: 1.5rem; }
+            .test-quote { font-size: 0.92rem; }
+
+            /* Pricing */
+            .pricing-card { padding: 1.8rem; }
+            .pricing-amount { font-size: 3rem; }
+            .pricing-features { grid-template-columns: 1fr; }
+            .pricing-features li { font-size: 0.82rem; }
+
+            /* Contact */
+            .contact-left h2 { font-size: 1.7rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form input,
+            .contact-form textarea { font-size: 16px; } /* prevents iOS zoom */
+
+            /* Footer */
+            .footer-grid {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .footer-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1.2rem;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 380px) {
+            .hero h1 { font-size: 1.7rem; }
+            .stat-num { font-size: 1.8rem; }
+            .pricing-amount { font-size: 2.5rem; }
+            .nav-logo { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">LocalSite<span>Studio</span></a>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact" class="nav-cta">Get Started</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">Web Design Agency</div>
+                    <h1>Your business deserves to be <em>found online</em></h1>
+                    <p class="hero-sub">We design fast, beautiful websites that help businesses attract more customers, build credibility, and grow. Anywhere.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Start a project &rarr;</a>
+                        <a href="#work" class="btn btn-ghost">See our work</a>
+                    </div>
+                </div>
+                <div class="hero-mockup">
+                    <div class="browser-frame">
+                        <div class="browser-bar">
+                            <div class="browser-dots"><span></span><span></span><span></span></div>
+                            <div class="browser-url">theblacklabelbarber.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="mini-site">
+                                <div class="mini-nav">
+                                    <div class="mini-logo">Black Label</div>
+                                    <div class="mini-nav-links">
+                                        <span>Services</span>
+                                        <span>Gallery</span>
+                                        <span>Book</span>
+                                    </div>
+                                </div>
+                                <div class="mini-hero">
+                                    <div class="mini-hero-tag">Premium Barbershop</div>
+                                    <h2>Where Style Meets<br>Precision</h2>
+                                    <p>Classic cuts. Modern edge. Walk-ins welcome.</p>
+                                    <span class="mini-cta">Book Appointment</span>
+                                </div>
+                                <div class="mini-services">
+                                    <div class="mini-service">
+                                        <div class="mini-service-icon">&#9986;</div>
+                                        <h4>Classic Cut</h4>
+                                        <p>$35</p>
+                                    </div>
+                                    <div class="mini-service">
+                                        <div class="mini-service-icon">&#128136;</div>
+                                        <h4>Beard Trim</h4>
+                                        <p>$20</p>
+                                    </div>
+                                    <div class="mini-service">
+                                        <div class="mini-service-icon">&#10024;</div>
+                                        <h4>Hot Shave</h4>
+                                        <p>$45</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat reveal">
+                    <div class="stat-num">10+</div>
+                    <div class="stat-label">Sites Launched</div>
+                </div>
+                <div class="stat reveal">
+                    <div class="stat-num">4.9&#9733;</div>
+                    <div class="stat-label">Avg. Rating</div>
+                </div>
+                <div class="stat reveal">
+                    <div class="stat-num">3 Day</div>
+                    <div class="stat-label">Delivery</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span>Maple & Main Bakery</span>
+            <span>Ridgeline Roofing</span>
+            <span>Greenfield Dental</span>
+            <span>Westside Auto Detail</span>
+            <span>Eastlake Yoga</span>
+            <span>Iron & Oak Fitness</span>
+            <span>Bloom & Branch Florist</span>
+            <span>Cornerstone Realty</span>
+            <span>Maple & Main Bakery</span>
+            <span>Ridgeline Roofing</span>
+            <span>Greenfield Dental</span>
+            <span>Westside Auto Detail</span>
+            <span>Eastlake Yoga</span>
+            <span>Iron & Oak Fitness</span>
+            <span>Bloom & Branch Florist</span>
+            <span>Cornerstone Realty</span>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">What We Do</div>
+                <h2>Services</h2>
+                <p>Everything your business needs to win online — designed, built, and maintained by our team.</p>
+            </div>
+            <div class="services-grid">
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#9998;</span>
+                    <h3>Design & Branding</h3>
+                    <p>Logo to full brand identity — colors, typography, and photography direction creating a recognizable visual system.</p>
+                </div>
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#128187;</span>
+                    <h3>Responsive Websites</h3>
+                    <p>Mobile-first, fast-loading sites that work beautifully across every screen size from 4-inch phones to 32-inch monitors.</p>
+                </div>
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#128202;</span>
+                    <h3>Dashboards & Admin Panels</h3>
+                    <p>Custom interfaces for managing leads, bookings, menus, inventory — whatever your business runs on.</p>
+                </div>
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#129302;</span>
+                    <h3>AI Integration</h3>
+                    <p>Automated reminders, FAQ chatbots, smart lead scoring, and AI-powered features that save you time.</p>
+                </div>
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#128270;</span>
+                    <h3>SEO & Search</h3>
+                    <p>Google Business Profile optimization, citation building, on-page SEO, and local search strategies that drive traffic.</p>
+                </div>
+                <div class="svc-card reveal">
+                    <span class="svc-icon">&#128279;</span>
+                    <h3>Custom Integrations</h3>
+                    <p>Square, Stripe, Calendly, Mailchimp, QuickBooks — we connect your site to the tools you already use.</p>
+                </div>
+                <div class="svc-card wide reveal">
+                    <span class="svc-icon">&#129309;</span>
+                    <h3>Ongoing Partnership</h3>
+                    <p>Monthly check-ins, performance reports, updates, and security patches. We don't disappear after launch. Your site grows with your business — we're with you for the long run.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section section-dark" id="work">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Portfolio</div>
+                <h2>Selected Work</h2>
+                <p>Real projects, real results. Here's a look at what we've built.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #2d1f14, #4a3020);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Restaurant & Cafe</div>
+                        <h3>Maple & Main Bakery</h3>
+                        <p class="port-desc">Online ordering, menu management, and loyalty program integration.</p>
+                        <span class="port-stat">+40% online orders</span>
+                    </div>
+                </div>
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #1a2a1a, #2a3a2a);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Healthcare</div>
+                        <h3>Greenfield Family Dental</h3>
+                        <p class="port-desc">Patient portal, online booking system, and search optimization.</p>
+                        <span class="port-stat">+45% new patients</span>
+                    </div>
+                </div>
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #2a1a2a, #3a2a3a);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Retail</div>
+                        <h3>Bloom & Branch Florist</h3>
+                        <p class="port-desc">E-commerce platform, custom arrangement builder, delivery tracking.</p>
+                        <span class="port-stat">3x online revenue</span>
+                    </div>
+                </div>
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #1a1a2a, #2a2a3a);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Home Services</div>
+                        <h3>Ridgeline Roofing</h3>
+                        <p class="port-desc">Lead generation system, instant quote calculator, project gallery.</p>
+                        <span class="port-stat">+60% qualified leads</span>
+                    </div>
+                </div>
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #2a2a1a, #3a3a2a);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Fitness & Wellness</div>
+                        <h3>Westside Yoga Studio</h3>
+                        <p class="port-desc">Class booking, membership portal, and instructor profiles.</p>
+                        <span class="port-stat">85%+ booking rate</span>
+                    </div>
+                </div>
+                <div class="port-card reveal">
+                    <div class="port-thumb" style="background: linear-gradient(135deg, #1a2a2a, #2a3a3a);"></div>
+                    <div class="port-info">
+                        <div class="port-tag">Real Estate</div>
+                        <h3>Cornerstone Realty Group</h3>
+                        <p class="port-desc">Property listings, virtual tours, and agent dashboard.</p>
+                        <span class="port-stat">2x lead volume</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <div class="section-tag">About Us</div>
+                    <h2>We build websites that <em>turn searches into customers.</em></h2>
+                    <p>We started LocalSiteStudio because businesses deserve better. Big agencies build for big budgets. Freelancers disappear after launch. We're the middle ground — a small, focused team that builds websites for businesses that want to grow. Restaurants, clinics, contractors, studios, shops, and everything in between.</p>
+
+                    <div class="about-highlight">
+                        Fast sites. Clean design. Zero headaches. We handle the technical side so you can focus on running your business.
+                    </div>
+
+                    <p>Every site we build is designed to do one thing: <strong>turn a search into a customer.</strong></p>
+
+                    <div class="about-stats">
+                        <div>
+                            <span class="about-stat-num">10+</span>
+                            <span class="about-stat-label">Businesses launched</span>
+                        </div>
+                        <div>
+                            <span class="about-stat-num">3 Day</span>
+                            <span class="about-stat-label">Prototype delivery</span>
+                        </div>
+                        <div>
+                            <span class="about-stat-num">94%</span>
+                            <span class="about-stat-label">Year-one retention</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal">
+                    <div class="about-box">
+                        <div class="about-box-text">S.S.</div>
+                        <div class="about-box-sub">Est. LocalSiteStudio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section section-dark" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Testimonials</div>
+                <h2>What Clients Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="test-card reveal">
+                    <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="test-quote">"We went from zero online presence to getting 3-4 calls a day from new customers. The site paid for itself in the first month. Honestly wish we'd done this sooner."</p>
+                    <div class="test-author">
+                        <strong>Maria Torres</strong>
+                        <span>Maple & Main Bakery</span>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="test-quote">"Our old site was costing us $300 a month and looked like it was from 2010. LocalSiteStudio rebuilt everything in under a week. Now patients actually book online instead of calling."</p>
+                    <div class="test-author">
+                        <strong>Dr. Sarah Chen</strong>
+                        <span>Greenfield Family Dental</span>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="test-quote">"I was skeptical about spending on a website for a roofing company. Six months later, 60% of our new leads come through the site. The quote calculator alone was worth it."</p>
+                    <div class="test-author">
+                        <strong>James Whitfield</strong>
+                        <span>Ridgeline Roofing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-quotes">
+                <div class="mini-quotes-track">
+                    <span>"Best business decision I made last year, hands down." — Marcus Williams, Westside Auto Detail</span>
+                    <span>"No jargon, no upselling — just clear recommendations that worked." — Lisa Nakamura, Eastlake Community Yoga</span>
+                    <span>"They actually answer the phone. That alone sets them apart." — David Park, Iron & Oak Fitness</span>
+                    <span>"Best business decision I made last year, hands down." — Marcus Williams, Westside Auto Detail</span>
+                    <span>"No jargon, no upselling — just clear recommendations that worked." — Lisa Nakamura, Eastlake Community Yoga</span>
+                    <span>"They actually answer the phone. That alone sets them apart." — David Park, Iron & Oak Fitness</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Pricing</div>
+                <h2>Simple, Transparent Pricing</h2>
+                <p>No surprises. No hidden fees. One flat rate to get your business online.</p>
+            </div>
+            <div class="pricing-layout reveal">
+                <div class="pricing-card">
+                    <div class="pricing-tag">Base Website Package</div>
+                    <div class="pricing-amount">$500</div>
+                    <div class="pricing-breakdown">
+                        <strong>$250</strong> upfront deposit &nbsp;+&nbsp; <strong>$250</strong> on delivery
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Custom responsive website</li>
+                        <li>Mobile-first design</li>
+                        <li>SEO foundation</li>
+                        <li>Contact forms & lead capture</li>
+                        <li>Brand identity & styling</li>
+                        <li>Content management system</li>
+                        <li>Google Analytics & tracking</li>
+                        <li>Social media integration</li>
+                        <li>3-day prototype delivery</li>
+                        <li>One round of revisions</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started &rarr;</a>
+                    <p class="pricing-note">Need more? Custom features, advanced SEO packages, booking systems, e-commerce, and ongoing support are quoted separately based on your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-dark" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-left reveal">
+                    <div class="section-tag">Get in Touch</div>
+                    <h2>Ready to get started?</h2>
+                    <p>Reach out and we'll have a prototype ready in 3 days. No commitments, no pressure — just a preview of what your site could look like.</p>
+                    <div class="contact-detail">
+                        <div class="contact-detail-label">Email</div>
+                        <div class="contact-detail-value">localsitestudio1@gmail.com</div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-label">Hours</div>
+                        <div class="contact-detail-value">Mon – Fri, 9am – 6pm</div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <form class="contact-form" action="https://formspree.io/f/xgonddoq" method="POST" id="contact-form">
+                        <div class="form-row">
+                            <input type="text" name="name" placeholder="Your name" required>
+                            <input type="email" name="email" placeholder="Email address" required>
+                        </div>
+                        <input type="text" name="business" placeholder="Business name">
+                        <input type="text" name="needs" placeholder="What do you need? (e.g., new website, redesign, e-commerce)">
+                        <textarea name="message" placeholder="Tell us a bit about your project..."></textarea>
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Send Message &rarr;</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">LocalSite<span>Studio</span></div>
+                <ul class="footer-links">
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="footer-copy">&copy; 2026 LocalSiteStudio. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll
+        var nav = document.getElementById("navbar");
+        window.addEventListener("scroll", function() {
+            nav.classList.toggle("scrolled", window.scrollY > 60);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+            a.addEventListener("click", function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute("href"));
+                if (target) {
+                    var offset = 80;
+                    window.scrollTo({ top: target.offsetTop - offset, behavior: "smooth" });
+                }
+            });
+        });
+
+        // Mobile menu
+        document.getElementById("mobile-toggle").addEventListener("click", function() {
+            var links = document.querySelector(".nav-links");
+            if (links.style.display === "flex") {
+                links.style.display = "none";
+            } else {
+                links.style.display = "flex";
+                links.style.flexDirection = "column";
+                links.style.position = "absolute";
+                links.style.top = "100%";
+                links.style.left = "0";
+                links.style.right = "0";
+                links.style.background = "rgba(10,10,10,0.98)";
+                links.style.padding = "1.5rem 2rem";
+                links.style.gap = "1.2rem";
+                links.style.borderBottom = "1px solid #222";
+            }
+        });
+
+        // Scroll reveal
+        var reveals = document.querySelectorAll(".reveal");
+        var revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(function(el) { revealObserver.observe(el); });
+
+        // Contact form submission
+        document.getElementById("contact-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            var form = this;
+            var btn = document.getElementById("submit-btn");
+            var originalText = btn.textContent;
+            btn.textContent = "Sending...";
+            btn.disabled = true;
+
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: { "Accept": "application/json" }
+            }).then(function(response) {
+                if (response.ok) {
+                    form.innerHTML = '<div style="text-align:center;padding:2rem 0;"><div style="font-size:2.5rem;margin-bottom:0.8rem;">&#9989;</div><h3 style="font-family:Playfair Display,serif;font-size:1.4rem;margin-bottom:0.5rem;">Message Received!</h3><p style="color:#777;font-size:0.92rem;">We\'ll get back to you within 24 hours.</p></div>';
+                } else {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    alert("Something went wrong. Please email us directly at localsitestudio1@gmail.com");
+                }
+            }).catch(function() {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                alert("Connection error. Please email us directly at localsitestudio1@gmail.com");
+            });
+        });
+    </script>
+</body>
+</html>
